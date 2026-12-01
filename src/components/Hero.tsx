@@ -1,4 +1,4 @@
-import Linkedin from "../assets/LinkedIn_icon.svg";
+import Linkedin from "../assets/linkedin_icon.svg";
 import Github from "../assets/github-icon.svg";
 import CV from "../assets/afker-cv.pdf";
 
