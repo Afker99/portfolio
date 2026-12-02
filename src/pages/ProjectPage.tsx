@@ -8,13 +8,9 @@ import { ArrowLeft } from "lucide-react";
 
 import Button from "../components/Button";
 import { H1, H2, P } from "../styles/typography";
-
-const FullPage = styled.div`
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-`;
+import Loader from "../components/Loader";
+import FullPage from "../components/FullPage";
+import Tech from "../components/Tech";
 
 const Content = styled.main`
   display: flex;
@@ -68,7 +64,7 @@ const Block = styled.div`
   display: flex;
   flex-direction: column;
   gap: 1rem;
-`
+`;
 
 const Actions = styled.div`
   display: flex;
@@ -76,25 +72,16 @@ const Actions = styled.div`
   margin-top: 30px;
 `;
 
-
-
 const Stack = styled.div`
   display: flex;
   flex-direction: row;
   gap: 1rem;
 `;
 
-const Tech = styled.div`
-  font-size: 0.75rem;
-  padding: 0.35rem 0.5rem;
-  background-color: #dcdcdc;
-  border-radius: 1rem;
-`;
-
 export function ProjectPage() {
   const { name } = useParams();
   const location = useLocation();
-  const { projects, isLoading } = useProjects();
+  const { projects, isLoading, error } = useProjects();
   const project: Project = projects?.find((item) => item.name === name);
   const backTo =
     (location.state as { from?: string } | null)?.from ?? "/projects";
@@ -107,10 +94,10 @@ export function ProjectPage() {
           <span>Go back</span>
         </Button>
 
-        {isLoading ? (
-          <P>Loading...</P>
-        ) : !project ? (
+        {error ? (
           <H1>Project not found</H1>
+        ) : isLoading ? (
+          <Loader />
         ) : (
           <Content>
             <Image $image={project.featuredImage} />

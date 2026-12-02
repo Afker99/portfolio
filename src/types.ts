@@ -12,3 +12,17 @@ export interface Project {
   githubRepo: string;
   priority: string;
 }
+
+export interface Certificate {
+  id: string;
+  created_at: string;
+  name: string;
+  platform: string;
+  certificateLink: string;
+}
+
+export interface Tech {
+  tech: string;
+  textColor: string;
+  bgColor: string;
+}

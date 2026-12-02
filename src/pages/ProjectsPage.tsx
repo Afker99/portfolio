@@ -5,11 +5,13 @@ import Footer from "../components/Footer";
 import { ProjectCard } from "../components/ProjectCard";
 import Button from "../components/Button";
 
-import { H1 } from "../styles/typography";
+import { H1, P } from "../styles/typography";
 
 import { useProjects } from "../hooks/useProjects";
 import { Project } from "../types";
 import { ArrowLeft } from "lucide-react";
+import Loader from "../components/Loader";
+import FullPage from "../components/FullPage";
 
 const Grid = styled.div`
   display: grid;
@@ -24,25 +26,32 @@ const Grid = styled.div`
   }
 `;
 export function ProjectsPage() {
-  const { projects } = useProjects();
+  const { projects, isLoading, error } = useProjects();
   const location = useLocation();
   const backTo = (location.state as { from?: string } | null)?.from ?? "/";
   return (
-    <>
+    <FullPage>
       <Container>
         <Button variant="secondary" to={backTo} hasIcon={true} size="small">
-          <ArrowLeft size={16} /><span>Go back</span>
+          <ArrowLeft size={16} />
+          <span>Go back</span>
         </Button>
 
         <H1>My Projects</H1>
 
-        <Grid>
-          {projects?.map((p: Project) => (
-            <ProjectCard key={p.id} project={p} />
-          ))}
-        </Grid>
+        {error ? (
+          <P $bold>{error.message}</P>
+        ) : isLoading ? (
+          <Loader />
+        ) : (
+          <Grid>
+            {projects?.map((p: Project) => (
+              <ProjectCard key={p.id} project={p} />
+            ))}
+          </Grid>
+        )}
       </Container>
       <Footer />
-    </>
+    </FullPage>
   );
 }

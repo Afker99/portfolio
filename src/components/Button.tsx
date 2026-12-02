@@ -73,7 +73,7 @@ const StyledButton = styled(Link)<{ $variant: string; $hasIcon: boolean; $size: 
     (props) => props.$hasIcon && css`
       display: flex;
       width: fit-content;
-      gap: 0.75rem;
+      gap: 0.5rem;
       align-items: center;
     `
   }

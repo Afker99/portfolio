@@ -42,18 +42,6 @@ const ButtonGroup = styled.div`
   gap: 12px;
 `;
 
-// const CircleLink = styled.a`
-//   width: 50px;
-//   height: 50px;
-//   border-radius: 50%;
-//   display: flex;
-//   justify-content: center;
-//   align-items: center;
-//   background-color: #efefef;
-//   text-decoration: none;
-//   font-weight: 600;
-// `;
-
 const ButtonIcon = styled.img`
   width: 1.5rem;
   height: auto;

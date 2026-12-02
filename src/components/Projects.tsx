@@ -6,6 +6,7 @@ import { H2, P } from "../styles/typography";
 import { Project } from "../types";
 import Button from "./Button";
 import Section from "./Section";
+import Loader from "./Loader";
 
 const Grid = styled.div`
   display: grid;
@@ -26,16 +27,6 @@ const Center = styled.div`
   margin-top: 1.5rem;
 `;
 
-// const TextButton = styled(Link)`
-//   display: inline-flex;
-//   padding: 16px 25px;
-//   border-radius: 22px;
-//   background: #141414;
-//   color: #fff;
-//   text-decoration: none;
-//   font-size: 15px;
-// `;
-
 function Projects() {
   const { projects, isLoading } = useProjects();
 
@@ -43,7 +34,7 @@ function Projects() {
     <Section id="projects">
       <H2>Recent projects</H2>
       {isLoading ? (
-        <P>I am fetching my projcets for you. Hold tight!!!</P>
+        <Loader />
       ) : (
         <>
           <Grid>
