@@ -18,14 +18,17 @@ const Item = styled.div`
 
 const Span = styled.span`
   display: flex;
-  align-items: center;
+
+  align-items: start;
   gap: 1rem;
   margin-bottom: 1rem;
 `;
 
 const IconWrapper = styled.div`
+  flex: 0;
   height: 2rem;
-  width: 2rem;
+  min-width: 2rem;
+  width: 100%;
   display: flex;
   justify-content: center;
   align-items: center;

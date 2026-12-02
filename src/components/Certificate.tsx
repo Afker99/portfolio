@@ -17,8 +17,10 @@ const Light = styled.span`
 `;
 
 const IconWrapper = styled.div`
+  flex: 0;
   height: 2rem;
-  width: 2rem;
+  min-width: 2rem;
+  width: 100%;
   display: flex;
   justify-content: center;
   align-items: center;
