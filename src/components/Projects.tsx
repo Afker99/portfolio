@@ -2,7 +2,7 @@ import styled from "styled-components";
 import { ProjectCard } from "./ProjectCard";
 import { useProjects } from "../hooks/useProjects";
 
-import { H2, P } from "../styles/typography";
+import { H2 } from "../styles/typography";
 import { Project } from "../types";
 import Button from "./Button";
 import Section from "./Section";
