@@ -40,7 +40,11 @@ const StyledButtonA = styled.a<{ $variant: string; $onlyIcon: boolean }>`
   }
 `;
 
-const StyledButton = styled(Link)<{ $variant: string; $hasIcon: boolean; $size: string }>`
+const StyledButton = styled(Link)<{
+  $variant: string;
+  $hasIcon: boolean;
+  $size: string;
+}>`
   display: inline-block;
   padding: 1rem 1.5rem;
   border-radius: 3rem;
@@ -69,21 +73,21 @@ const StyledButton = styled(Link)<{ $variant: string; $hasIcon: boolean; $size: 
     }
   }}
 
-  ${
-    (props) => props.$hasIcon && css`
+  ${(props) =>
+    props.$hasIcon &&
+    css`
       display: flex;
       width: fit-content;
       gap: 0.5rem;
       align-items: center;
-    `
-  }
+    `}
 
-  ${
-    (props) => props.$size === "small" && css`
+  ${(props) =>
+    props.$size === "small" &&
+    css`
       padding: 0.75rem 1rem;
       font-size: 0.85rem;
-    `
-  }
+    `}
 `;
 
 interface ButtonProps {
@@ -95,7 +99,7 @@ interface ButtonProps {
   onlyIcon?: boolean;
   target?: string;
   hasIcon?: boolean;
-  size?: string
+  size?: string;
 }
 
 function Button({
@@ -107,7 +111,7 @@ function Button({
   onlyIcon,
   target,
   hasIcon = false,
-  size = "normal"
+  size = "normal",
 }: ButtonProps) {
   if (isDownload)
     return (
@@ -131,7 +135,12 @@ function Button({
     );
 
   return (
-    <StyledButtonA $variant={variant} $onlyIcon={false} href={href}>
+    <StyledButtonA
+      $variant={variant}
+      $onlyIcon={false}
+      href={href}
+      target={target}
+    >
       {children}
     </StyledButtonA>
   );
